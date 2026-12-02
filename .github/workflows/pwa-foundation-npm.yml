@@ -75,7 +75,7 @@ jobs:
           set -euo pipefail
           bash packages/pwa-foundation/publish-npm.sh
           echo 'artifact-name=pwa-foundation-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}' >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.pack.outputs.artifact-name }}
           path: ${{ runner.temp }}/pwa-foundation-${{ github.run_id }}-${{ github.run_attempt }}/
